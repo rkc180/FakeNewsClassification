@@ -4,7 +4,7 @@ A machine learning project comparing logistic regression, feedforward neural net
 
 ## Overview
 
-This project investigates machine learning methods for fake news classification. It compares logistic regression, feedforward neural networks, and support vector machines (SVMs), using different feature representations and model configurations. The project includes data preprocessing, exploratory data analysis, model training, and both in-distribution and out-of-distribution (OOD) evaluation. The [Fake News Corpus](https://github.com/several27/FakeNewsCorpus) is used for model training and in-distribution evaluation, while the external [LIAR dataset](https://huggingface.co/datasets/ucsbai/liar) is used exclusively for out-of-distribution evaluation to investigate how well the models generalize beyond the training data distribution.
+This project investigates machine learning methods for fake news classification. It compares logistic regression, feedforward neural networks, and support vector machines (SVMs), using different feature representations and model configurations. The project includes data preprocessing, exploratory data analysis, model training, and both in-distribution and out-of-distribution (OOD) evaluation. The [Fake News Corpus](https://github.com/several27/FakeNewsCorpus) is used for model training and in-distribution evaluation, while the external [LIAR dataset](https://huggingface.co/datasets/ucsbai/liar) is used exclusively for out-of-distribution evaluation to investigate how well the models generalize beyond the training data distribution. The project also investigates the impact of augmenting the training dataset with approximately 800 news articles scraped from BBC.
 
 ## Features
 
@@ -15,6 +15,7 @@ This project investigates machine learning methods for fake news classification.
 - Cross-validation of feedforward neural networks and SVM classifiers.
 - Confusion matrix visualization for model performance evaluation.
 - In-distribution evaluation on the original dataset and out-of-distribution evaluation on the external LIAR dataset.
+- Training dataset augmentation with additional scraped BBC news articles.
 - Tests for data cleaning and preprocessing.
 
 ## Tech Stack
@@ -163,6 +164,10 @@ Run the desired pipeline individually:
 **Important:** Run only one pipeline at a time. All pipelines except cross-validation display confusion matrices. Close the plot windows to allow the script to continue.
 
 ## Implementation
+
+### Dataset Augmentation
+
+Approximately 800 news articles from BBC were labeled as reliable, processed using the existing preprocessing pipeline, and added to the training dataset to investigate their impact on logistic regression performance.
 
 ### Feature Extraction
 
