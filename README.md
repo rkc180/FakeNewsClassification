@@ -20,29 +20,32 @@ This project investigates machine learning methods for fake news classification.
 
 ## Features
 
-- Data cleaning, preprocessing, and exploratory data analysis.
-- Logistic regression with baseline, domain-based, and metadata-based variations.
-- Text vectorization using TF-IDF and dimensionality reduction using SVD.
-- Feedforward neural network and SVM classification pipelines.
-- Cross-validation of feedforward neural networks and SVM classifiers.
-- Confusion matrix visualization for model performance evaluation.
-- In-distribution evaluation on the original dataset and out-of-distribution evaluation on the external LIAR dataset.
-- Automated web scraping of BBC news articles using Selenium.
-- Training dataset augmentation with additional scraped BBC news articles.
-- Tests for data cleaning and preprocessing.
+- **Data Preprocessing** – Text cleaning, tokenization, stopword removal, and stemming.
+- **Exploratory Data Analysis** – Analysis of article length, metadata, publishing domains, and class distributions.
+- **Logistic Regression** – Baseline classifier and variations incorporating domain information and metadata features.
+- **Feature Extraction** – Text vectorization using TF-IDF and dimensionality reduction using truncated SVD.
+- **Advanced Classification Models** – Feedforward neural networks and support vector machines (SVMs).
+- **Cross-Validation** – Evaluation of neural networks and SVMs across different data splits.
+- **Performance Visualization** – Confusion matrices for analyzing classification outcomes.
+- **In-Distribution Evaluation** – Model evaluation on held-out data from the Fake News Corpus.
+- **Out-of-Distribution Evaluation** – Assessment of model generalization using the external LIAR dataset.
+- **Web Scraping** – Automated collection of BBC news articles using Selenium.
+- **Dataset Augmentation** – Extension of the training dataset with approximately 800 scraped BBC news articles.
+- **Automated Testing** – Tests for data cleaning and preprocessing.
 
 ## Tech Stack
 
 | Category | Technologies |
 | --- | --- |
-| Programming language | Python |
-| Environment management | Conda |
-| Pipeline execution | Bash |
-| Machine learning | Logistic regression, feedforward neural networks, SVM |
-| Feature extraction | TF-IDF, SVD |
-| Web scraping | Selenium, Brave Browser |
-| Key Python libraries | pandas, NumPy, scikit-learn, TensorFlow, NLTK, Matplotlib, seaborn, clean-text |
-| Experiment tracking and hyperparameter tuning | Weights & Biases (wandb) |
+| Language | Python |
+| Python Libraries | NumPy, pandas, scikit-learn, TensorFlow, NLTK, Matplotlib, seaborn, clean-text, PyArrow, Selenium |
+| Browser | Brave (Chromium) |
+| Data Formats | CSV, Apache Parquet |
+| Experiment Tracking | Weights & Biases (wandb) |
+| Testing | Jupyter Notebook |
+| Environment Management | Conda, pip |
+| Automation | Bash |
+| Version Control | Git |
 
 ## Architecture
 
