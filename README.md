@@ -23,12 +23,9 @@ This project investigates machine learning methods for fake news classification.
 | Programming language | Python |
 | Environment management | Conda |
 | Pipeline execution | Bash |
-| Testing | Jupyter Notebook |
 | Machine learning | Logistic regression, feedforward neural networks, SVM |
 | Feature extraction | TF-IDF, SVD |
 | Key Python libraries | pandas, NumPy, scikit-learn, Matplotlib |
-
-<!-- Verify the library list against environment.yml and the source imports before publishing. -->
 
 ## Architecture
 
@@ -96,14 +93,14 @@ conda activate data_miners
 
 The project uses the following datasets:
 
-| Dataset | Purpose | Source |
+| Dataset | Purpose | Download |
 | --- | --- | --- |
-| Original dataset (`995,000_rows.csv`) | Model training and in-distribution evaluation | [Fake News Corpus](https://github.com/several27/FakeNewsCorpus) (possible source; verify before downloading) |
-| [LIAR](https://huggingface.co/datasets/ucsbai/liar) | External out-of-distribution evaluation only | [Wang (2017)](https://aclanthology.org/P17-2067/) |
+| [Fake News Corpus](https://github.com/several27/FakeNewsCorpus) (`995,000_rows.csv`) | Model training and in-distribution evaluation | See GitHub repository |
+| [LIAR](https://huggingface.co/datasets/ucsbai/liar) | External out-of-distribution evaluation only | [Download dataset (ZIP)](https://www.cs.ucsb.edu/~william/data/liar_dataset.zip) |
 
-The LIAR dataset contains approximately 12,800 manually labeled short statements collected from PolitiFact. Unlike the news articles in the training dataset, these statements provide a distinct evaluation domain.
+The LIAR dataset ([Wang, 2017](https://aclanthology.org/P17-2067/)) contains approximately 12,800 manually labeled short statements collected from PolitiFact. Unlike the news articles in the training dataset, these statements provide a distinct evaluation domain.
 
-Place the original dataset in the `Data/` directory. The dataset must be either the original `995,000_rows.csv` dataset or a subset of it. The possible source linked above does not establish that the exact CSV file is available there.
+Place the original dataset in the `Data/` directory. The dataset must be either the original `995,000_rows.csv` dataset or a subset of it.
 
 The repository includes `Data/test_data.csv`, containing the first 1,000 rows of the original dataset, as a smaller alternative.
 
