@@ -6,6 +6,18 @@ A machine learning project comparing logistic regression, feedforward neural net
 
 This project investigates machine learning methods for fake news classification. It compares logistic regression, feedforward neural networks, and support vector machines (SVMs), using different feature representations and model configurations. The project includes data preprocessing, exploratory data analysis, model training, and both in-distribution and out-of-distribution (OOD) evaluation. The [Fake News Corpus](https://github.com/several27/FakeNewsCorpus) is used for model training and in-distribution evaluation, while the external [LIAR dataset](https://huggingface.co/datasets/ucsbai/liar) is used exclusively for out-of-distribution evaluation to investigate how well the models generalize beyond the training data distribution. The project also investigates the impact of augmenting the training dataset with approximately 800 news articles scraped from BBC.
 
+## Table of Contents
+
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Architecture](#architecture)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Usage](#usage)
+- [Implementation](#implementation)
+- [Testing](#testing)
+- [Results & Performance](#results--performance)
+
 ## Features
 
 - Data cleaning, preprocessing, and exploratory data analysis.
