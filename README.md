@@ -12,7 +12,8 @@ This project investigates machine learning methods for fake news classification.
 - Logistic regression with baseline, domain-based, and metadata-based variations.
 - Text vectorization using TF-IDF and dimensionality reduction using SVD.
 - Feedforward neural network and SVM classification pipelines.
-- Cross-validation and confusion matrix visualization.
+- Cross-validation of feedforward neural networks and SVM classifiers.
+- Confusion matrix visualization for model performance evaluation.
 - In-distribution evaluation on the original dataset and out-of-distribution evaluation on the external LIAR dataset.
 - Tests for data cleaning and preprocessing.
 
