@@ -4,7 +4,7 @@ A machine learning project comparing logistic regression, feedforward neural net
 
 ## Overview
 
-This project investigates machine learning methods for fake news classification. It compares logistic regression, feedforward neural networks, and support vector machines (SVMs), using different feature representations and model configurations. The project includes data preprocessing, exploratory data analysis, model training, and both in-distribution and out-of-distribution (OOD) evaluation. The external [LIAR dataset](https://huggingface.co/datasets/ucsbai/liar) is used exclusively for evaluation to investigate how well the models generalize beyond the training data distribution.
+This project investigates machine learning methods for fake news classification. It compares logistic regression, feedforward neural networks, and support vector machines (SVMs), using different feature representations and model configurations. The project includes data preprocessing, exploratory data analysis, model training, and both in-distribution and out-of-distribution (OOD) evaluation. The [Fake News Corpus](https://github.com/several27/FakeNewsCorpus) is used for model training and in-distribution evaluation, while the external [LIAR dataset](https://huggingface.co/datasets/ucsbai/liar) is used exclusively for out-of-distribution evaluation to investigate how well the models generalize beyond the training data distribution.
 
 ## Features
 
@@ -79,7 +79,7 @@ data_miners/
 
 - Conda
 - Bash (for running the model pipelines)
-- A dataset compatible with the original `995,000_rows.csv` dataset
+- The original `995,000_rows.csv` dataset from the [Fake News Corpus](https://github.com/several27/FakeNewsCorpus), a subset of it, or a compatible dataset.
 
 ### Installation
 
