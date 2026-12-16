@@ -1,0 +1,3 @@
+*.pkl
+.pyc
+/evaluation/liar_dataset

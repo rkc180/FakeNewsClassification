@@ -1,0 +1,19 @@
+program: feedforward_svd_sweep.py  
+method: grid  
+metric:
+  name: val_accuracy
+  goal: maximize
+parameters:
+  dropout_rate:
+    values: [0.3, 0.4, 0.5]
+  learning_rate:
+    values: [0.001, 0.0005, 0.0001]
+  class_weight0:
+    values: [0.8, 1.0, 1.2]
+  class_weight1:
+    values: [0.8, 1.0, 1.2]
+  epochs:
+    value: 13
+  batch_size:
+    value: 64
+max_runs: 28

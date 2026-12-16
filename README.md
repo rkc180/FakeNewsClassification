@@ -1,1 +1,175 @@
-# FakeNewsClassifier
+# Fake News Classification
+
+## Overview
+
+This project investigates machine learning methods for fake news classification. It compares logistic regression, feedforward neural networks, and support vector machines (SVMs), using different feature representations and model configurations. The project includes data preprocessing, exploratory data analysis, model training, and evaluation, including evaluation against the LIAR dataset.
+
+## Features
+
+- Data cleaning, preprocessing, and exploratory data analysis.
+- Logistic regression with baseline, domain-based, and metadata-based variations.
+- Text vectorization using TF-IDF and dimensionality reduction using SVD.
+- Feedforward neural network and SVM classification pipelines.
+- Cross-validation and confusion matrix visualization.
+- Tests for data cleaning and preprocessing.
+
+## Tech Stack
+
+| Category | Technologies |
+| --- | --- |
+| Programming language | Python |
+| Environment management | Conda |
+| Pipeline execution | Bash |
+| Testing | Jupyter Notebook |
+| Machine learning | Logistic regression, feedforward neural networks, SVM |
+| Feature extraction | TF-IDF, SVD |
+
+## Architecture
+
+The project is organized into a data processing stage and model-specific pipelines. Each pipeline defines the steps required to transform the data, train a classifier, and evaluate its performance.
+
+```mermaid
+flowchart TD
+    A[Raw dataset] --> B[Data cleaning and preprocessing]
+    B --> C[Processed data]
+    C --> D[Exploratory data analysis]
+    C --> E[Logistic regression models]
+    C --> F[Feature extraction]
+    F --> G[Feedforward neural networks]
+    F --> H[Support vector machine]
+    E --> I[Model evaluation]
+    G --> I
+    H --> I
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Conda
+- Bash (for running the model pipelines)
+- A dataset compatible with the original `995,000_rows.csv` dataset
+
+### Installation
+
+Navigate to the root directory of the project and create a Conda environment using the provided `environment.yml` file:
+
+```bash
+conda env create -n data_miners -f environment.yml
+conda activate data_miners
+```
+
+### Data Preparation
+
+Place the dataset in the `Data/` directory. The dataset must be either the original `995,000_rows.csv` dataset or a subset of it.
+
+The repository includes `Data/test_data.csv`, containing the first 1,000 rows of the original dataset, as a smaller alternative.
+
+From the project root, run:
+
+```bash
+python3 Processing/processing.py <name_of_dataset.csv>
+```
+
+For example:
+
+```bash
+python3 Processing/processing.py test_data.csv
+```
+
+Processing the full dataset requires considerable time and memory, but completing preprocessing in advance saves time when running subsequent experiments.
+
+Use `python` instead of `python3` on Windows if required by your environment.
+
+## Usage
+
+### Data Exploration
+
+From the project root, execute the following command to reproduce the exploratory data analysis:
+
+```bash
+python3 Processing/data_exploration.py <name_of_dataset.csv>
+```
+
+### Logistic Regression
+
+Run the following scripts individually from the project root to reproduce the logistic regression experiments:
+
+```bash
+python3 Model/simple_logistic/model.py
+python3 Model/simple_logistic/modelWithDomain.py
+python3 Model/simple_logistic/modelWithMetaData.py
+python3 Model/simple_logistic/simpleModelBBC.py
+```
+
+### Model Pipelines
+
+Navigate to the `Model/` directory from the project root:
+
+```bash
+cd Model
+```
+
+Run the desired pipeline individually:
+
+| Pipeline | Command |
+| --- | --- |
+| Feedforward neural network with TF-IDF | `bash ./pipeline.sh feedforward_tfidf` |
+| Feedforward neural network with SVD | `bash ./pipeline.sh feedforward_svd` |
+| Support vector machine | `bash ./pipeline.sh svm` |
+| Feedforward neural network cross-validation | `bash ./pipeline.sh cross-validate feedforward` |
+| SVM cross-validation | `bash ./pipeline.sh cross-validate svm` |
+
+**Important:** Run only one pipeline at a time. All pipelines except cross-validation display confusion matrices. Close the plot windows to allow the script to continue.
+
+## Project Structure
+
+The following tree shows the files and directories referenced in the execution instructions:
+
+```text
+data_miners/
+├── Data/
+│   └── test_data.csv
+├── Processing/
+│   ├── processing.py
+│   └── data_exploration.py
+├── Model/
+│   ├── simple_logistic/
+│   │   ├── model.py
+│   │   ├── modelWithDomain.py
+│   │   ├── modelWithMetaData.py
+│   │   └── simpleModelBBC.py
+│   └── pipeline.sh
+├── Tests/
+│   └── tests.ipynb
+├── environment.yml
+└── README.md
+```
+
+## Technical Implementation
+
+### Feature Extraction
+
+The project investigates different representations of news articles:
+
+- **TF-IDF:** Represents text numerically by weighting terms according to their frequency within documents and across the corpus.
+- **SVD:** Reduces the dimensionality of the input representation used in one of the feedforward neural network pipelines.
+- **Domain information and metadata:** Additional features investigated through variations of the logistic regression model.
+
+### Classification Models
+
+| Model | Description |
+| --- | --- |
+| Logistic regression | Baseline classifier and variations incorporating domain information or metadata. |
+| Feedforward neural network | Evaluated using both TF-IDF and SVD input representations. |
+| Support vector machine | Alternative classification model evaluated through a dedicated pipeline. |
+
+### Model Evaluation
+
+Model evaluation is integrated into the pipelines. Confusion matrices are used to visualize classification outcomes, and cross-validation is available for the feedforward neural network and SVM classifiers. The experiments also include evaluation against the LIAR dataset.
+
+## Testing
+
+The tests for data cleaning and preprocessing are located in `Tests/tests.ipynb`.
+
+Open the notebook and execute all cells. The tests pass when no output is produced.
