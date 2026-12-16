@@ -17,3 +17,4 @@ dependencies:
       - tensorflow==2.19.0
       - clean-text==0.6.0
       - wandb==0.19.8
+      - selenium
