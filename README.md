@@ -55,22 +55,22 @@ The following tree shows the files and directories referenced in the execution i
 
 ```text
 data_miners/
-├── Data/
-│   └── test_data.csv
-├── Processing/
-│   ├── processing.py
-│   └── data_exploration.py
-├── Model/
-│   ├── simple_logistic/
-│   │   ├── model.py
-│   │   ├── modelWithDomain.py
-│   │   ├── modelWithMetaData.py
-│   │   └── simpleModelBBC.py
-│   └── pipeline.sh
-├── Tests/
-│   └── tests.ipynb
-├── environment.yml
-└── README.md
+├── Data/                          # Project datasets
+│   └── test_data.csv              # Subset of the original dataset
+├── Processing/                    # Data preprocessing and exploration
+│   ├── processing.py              # Data cleaning and preprocessing
+│   └── data_exploration.py        # Exploratory data analysis
+├── Model/                         # Machine learning models and pipelines
+│   ├── simple_logistic/           # Logistic regression experiments
+│   │   ├── model.py               # Baseline logistic regression
+│   │   ├── modelWithDomain.py     # Logistic regression with domain features
+│   │   ├── modelWithMetaData.py   # Logistic regression with metadata features
+│   │   └── simpleModelBBC.py      # Logistic regression experiment using added BBC news data
+│   └── pipeline.sh                # Model training and evaluation pipelines
+├── Tests/                         # Data preprocessing tests
+│   └── tests.ipynb                # Data cleaning and processing tests
+├── environment.yml                # Conda environment and dependencies
+└── README.md                      # Project documentation
 ```
 
 ## Getting Started
