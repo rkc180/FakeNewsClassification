@@ -4,7 +4,13 @@ A machine learning project comparing logistic regression, feedforward neural net
 
 ## Overview
 
-This project investigates machine learning methods for fake news classification. It compares logistic regression, feedforward neural networks, and support vector machines (SVMs), using different feature representations and model configurations. The project includes data preprocessing, exploratory data analysis, model training, and both in-distribution and out-of-distribution (OOD) evaluation. The [Fake News Corpus](https://github.com/several27/FakeNewsCorpus) is used for model training and in-distribution evaluation, while the external [LIAR dataset](https://huggingface.co/datasets/ucsbai/liar) is used exclusively for out-of-distribution evaluation to investigate how well the models generalize beyond the training data distribution. The project also includes a Selenium-based web scraper for collecting BBC news articles and investigates the impact of augmenting the training dataset with approximately 800 scraped articles.
+This project was developed as a group exam project for the Fundamentals of Data Science course at the Department of Computer Science (DIKU), University of Copenhagen, in 2025.
+
+The project investigates machine learning methods for fake news classification. It compares logistic regression, feedforward neural networks, and support vector machines (SVMs), using different feature representations and model configurations. The project includes data preprocessing, exploratory data analysis, model training, and both in-distribution and out-of-distribution (OOD) evaluation.
+
+The [Fake News Corpus](https://github.com/several27/FakeNewsCorpus) is used for model training and in-distribution evaluation, while the external [LIAR dataset](https://huggingface.co/datasets/ucsbai/liar) is used exclusively for out-of-distribution evaluation to investigate how well the models generalize beyond the training data distribution.
+
+The project also includes a Selenium-based web scraper for collecting BBC news articles and investigates the impact of augmenting the training dataset with approximately 800 scraped articles.
 
 ## Table of Contents
 
