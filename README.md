@@ -209,7 +209,7 @@ The models were evaluated using the F1 score, with fake news as the positive cla
 | Feedforward neural network (SVD) | 95.1% | — |
 | Support vector machine | 95.5% | 56.2% |
 
-In-distribution evaluation was performed on the held-out test set from the Fake News Corpus, while out-of-distribution evaluation was performed on the external LIAR dataset. A dash indicates that the model was not evaluated on LIAR. Only the best-performing advanced model on the original dataset (the feedforward neural network with TF-IDF) and the baseline logistic regression model were evaluated on the LIAR dataset.
+In-distribution evaluation was performed on the held-out test set from the Fake News Corpus, while out-of-distribution evaluation was performed on the external LIAR dataset. A dash indicates that the model was not evaluated on LIAR. The best-performing advanced model on the original dataset (the feedforward neural network with TF-IDF), the support vector machine (SVM), and the baseline logistic regression model were evaluated on the LIAR dataset.
 
 ### Cross-Validation
 
