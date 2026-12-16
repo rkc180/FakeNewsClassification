@@ -42,7 +42,6 @@ This project investigates machine learning methods for fake news classification.
 | Browser | Brave (Chromium) |
 | Data Formats | CSV, Apache Parquet |
 | Experiment Tracking | Weights & Biases (wandb) |
-| Testing | Jupyter Notebook |
 | Environment Management | Conda, pip |
 | Automation | Bash |
 | Version Control | Git |
