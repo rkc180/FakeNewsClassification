@@ -50,8 +50,6 @@ The project also includes a Selenium-based web scraper for collecting BBC news a
 | Data Formats | CSV, Apache Parquet |
 | Experiment Tracking | Weights & Biases (wandb) |
 | Environment Management | Conda, pip |
-| Automation | Bash |
-| Version Control | Git |
 
 ## Architecture
 
