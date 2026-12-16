@@ -112,14 +112,26 @@ data_miners/
 
 ### Installation
 
-Navigate to the root directory of the project and create a Conda environment using the provided `environment.yml` file:
+#### 1. Clone the Repository
+
+```bash
+git clone https://github.com/rkc180/FakeNewsClassification.git
+cd FakeNewsClassification
+```
+
+#### 2. Install Dependencies
+
+Create a Conda environment using the provided `environment.yml` file:
 
 ```bash
 conda env create -n data_miners -f environment.yml
-conda activate data_miners
 ```
 
-Selenium is installed as part of the Conda environment through the `pip` dependencies in `environment.yml`. Brave must be installed separately. Selenium uses ChromeDriver to control Brave; if automatic driver setup fails, install a ChromeDriver version compatible with Brave's Chromium version.
+Activate the environment:
+
+```bash
+conda activate data_miners
+```
 
 ### Data Preparation
 
