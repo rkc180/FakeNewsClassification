@@ -1,5 +1,7 @@
 # Fake News Classification
 
+A machine learning project comparing logistic regression, feedforward neural networks, and support vector machines for fake news classification.
+
 ## Overview
 
 This project investigates machine learning methods for fake news classification. It compares logistic regression, feedforward neural networks, and support vector machines (SVMs), using different feature representations and model configurations. The project includes data preprocessing, exploratory data analysis, model training, and evaluation, including evaluation against the LIAR dataset.
@@ -19,8 +21,6 @@ This project investigates machine learning methods for fake news classification.
 | --- | --- |
 | Programming language | Python |
 | Environment management | Conda |
-| Pipeline execution | Bash |
-| Testing | Jupyter Notebook |
 | Machine learning | Logistic regression, feedforward neural networks, SVM |
 | Feature extraction | TF-IDF, SVD |
 
@@ -40,6 +40,30 @@ flowchart TD
     E --> I[Model evaluation]
     G --> I
     H --> I
+```
+
+## Project Structure
+
+The following tree shows the files and directories referenced in the execution instructions:
+
+```text
+data_miners/
+├── Data/
+│   └── test_data.csv
+├── Processing/
+│   ├── processing.py
+│   └── data_exploration.py
+├── Model/
+│   ├── simple_logistic/
+│   │   ├── model.py
+│   │   ├── modelWithDomain.py
+│   │   ├── modelWithMetaData.py
+│   │   └── simpleModelBBC.py
+│   └── pipeline.sh
+├── Tests/
+│   └── tests.ipynb
+├── environment.yml
+└── README.md
 ```
 
 ## Getting Started
@@ -122,31 +146,7 @@ Run the desired pipeline individually:
 
 **Important:** Run only one pipeline at a time. All pipelines except cross-validation display confusion matrices. Close the plot windows to allow the script to continue.
 
-## Project Structure
-
-The following tree shows the files and directories referenced in the execution instructions:
-
-```text
-data_miners/
-├── Data/
-│   └── test_data.csv
-├── Processing/
-│   ├── processing.py
-│   └── data_exploration.py
-├── Model/
-│   ├── simple_logistic/
-│   │   ├── model.py
-│   │   ├── modelWithDomain.py
-│   │   ├── modelWithMetaData.py
-│   │   └── simpleModelBBC.py
-│   └── pipeline.sh
-├── Tests/
-│   └── tests.ipynb
-├── environment.yml
-└── README.md
-```
-
-## Technical Implementation
+## Implementation
 
 ### Feature Extraction
 
@@ -173,3 +173,9 @@ Model evaluation is integrated into the pipelines. Confusion matrices are used t
 The tests for data cleaning and preprocessing are located in `Tests/tests.ipynb`.
 
 Open the notebook and execute all cells. The tests pass when no output is produced.
+
+## Results & Performance
+
+The experimental results are presented in the accompanying project report and can be reproduced using the instructions above.
+
+Small numerical differences may occur between newly generated results and those reported, despite attempts to control randomness through random seeds. These differences may be more noticeable when evaluating against the LIAR dataset.
