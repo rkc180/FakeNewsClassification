@@ -316,3 +316,12 @@ Cross-validation was performed to assess the sensitivity of the advanced models 
 - The average processed text length differs substantially between the Fake News Corpus (267 tokens) and LIAR (11 tokens), suggesting that differences in text length may contribute to the observed distribution shift.
 
 The results highlight the importance of evaluating machine learning models beyond their training distribution, as strong in-distribution performance does not necessarily translate into strong cross-domain generalization.
+
+## Authors
+
+This project was developed collaboratively as a group exam project.
+
+- Christoffer H. Andersen
+- Adam H. Elsving
+- Hans Frost
+- Tobias E. Lausen
