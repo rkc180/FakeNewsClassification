@@ -23,6 +23,7 @@ The project also includes a Selenium-based web scraper for collecting BBC news a
 - [Implementation](#implementation)
 - [Testing](#testing)
 - [Results & Performance](#results--performance)
+- [Authors](#authors)
 
 ## Features
 
