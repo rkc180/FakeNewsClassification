@@ -195,6 +195,37 @@ Open the notebook and execute all cells. The tests pass when no output is produc
 
 ## Results & Performance
 
-The experimental results are presented in the accompanying project report and can be reproduced using the instructions above.
+### Model Performance
 
-Small numerical differences may occur between newly generated results and those reported, despite attempts to control randomness through random seeds. These differences may be more noticeable when evaluating against the LIAR dataset.
+The models were evaluated using the F1 score, with fake news as the positive class.
+
+| Model | In-distribution F1 | Out-of-distribution F1 |
+| --- | ---: | ---: |
+| Logistic regression (baseline) | 94.86% | **59.2%** |
+| Logistic regression with domain features | **99.34%** | — |
+| Logistic regression with metadata features | 94.83% | — |
+| Logistic regression with additional BBC data | 94.74% | — |
+| Feedforward neural network (TF-IDF) | 96.4% | 56.1% |
+| Feedforward neural network (SVD) | 95.1% | — |
+| Support vector machine | 95.5% | 56.2% |
+
+In-distribution evaluation was performed on the held-out test set from the Fake News Corpus, while out-of-distribution evaluation was performed on the external LIAR dataset. A dash indicates that the model was not evaluated on LIAR. Only the best-performing advanced model on the original dataset (the feedforward neural network with TF-IDF) and the baseline logistic regression model were evaluated on the LIAR dataset.
+
+### Cross-Validation
+
+Cross-validation was performed to assess the sensitivity of the advanced models to different data splits.
+
+| Model | Mean F1 Score |
+| --- | ---: |
+| Feedforward neural network | 96.2% |
+| Support vector machine | 95.2% |
+
+### Key Findings
+
+- Including domain information increased the logistic regression F1 score to 99.34%. However, this result should be interpreted with caution, as the model relies on the strong association between publishing domains and class labels rather than the actual content of the articles,
+- Reducing the input dimensionality from 10,000 to 300 using truncated SVD reduced the neural network's F1 score by only 1.3 percentage points.
+- All models evaluated on the LIAR dataset exhibited a substantial performance drop, demonstrating limited out-of-distribution generalization.
+- Logistic regression achieved the highest out-of-distribution F1 score of 59.2%, despite being the simplest model.
+- The average processed text length differs substantially between the Fake News Corpus (267 tokens) and LIAR (11 tokens), suggesting that differences in text length may contribute to the observed distribution shift.
+
+The results highlight the importance of evaluating machine learning models beyond their training distribution, as strong in-distribution performance does not necessarily translate into strong cross-domain generalization.
