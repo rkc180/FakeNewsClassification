@@ -31,7 +31,7 @@ This project investigates machine learning methods for fake news classification.
 - **Out-of-Distribution Evaluation** – Assessment of model generalization using the external LIAR dataset.
 - **Web Scraping** – Automated collection of BBC news articles using Selenium.
 - **Dataset Augmentation** – Extension of the training dataset with approximately 800 scraped BBC news articles.
-- **Automated Testing** – Tests for data cleaning and preprocessing.
+- **Testing** – Tests for data cleaning and preprocessing.
 
 ## Tech Stack
 
