@@ -1,10 +1,10 @@
 # Fake News Classification
 
-A machine learning project comparing logistic regression, feedforward neural networks, and support vector machines for fake news classification.
+A machine learning project comparing logistic regression, feedforward neural networks, and support vector machines for fake news classification, with an emphasis on out-of-distribution generalization.
 
 ## Overview
 
-This project investigates machine learning methods for fake news classification. It compares logistic regression, feedforward neural networks, and support vector machines (SVMs), using different feature representations and model configurations. The project includes data preprocessing, exploratory data analysis, model training, and evaluation, including evaluation against the LIAR dataset.
+This project investigates machine learning methods for fake news classification. It compares logistic regression, feedforward neural networks, and support vector machines (SVMs), using different feature representations and model configurations. The project includes data preprocessing, exploratory data analysis, model training, and both in-distribution and out-of-distribution (OOD) evaluation. The external [LIAR dataset](https://huggingface.co/datasets/ucsbai/liar) is used exclusively for evaluation to investigate how well the models generalize beyond the training data distribution.
 
 ## Features
 
@@ -13,6 +13,7 @@ This project investigates machine learning methods for fake news classification.
 - Text vectorization using TF-IDF and dimensionality reduction using SVD.
 - Feedforward neural network and SVM classification pipelines.
 - Cross-validation and confusion matrix visualization.
+- In-distribution evaluation on the original dataset and out-of-distribution evaluation on the external LIAR dataset.
 - Tests for data cleaning and preprocessing.
 
 ## Tech Stack
@@ -21,8 +22,13 @@ This project investigates machine learning methods for fake news classification.
 | --- | --- |
 | Programming language | Python |
 | Environment management | Conda |
+| Pipeline execution | Bash |
+| Testing | Jupyter Notebook |
 | Machine learning | Logistic regression, feedforward neural networks, SVM |
 | Feature extraction | TF-IDF, SVD |
+| Key Python libraries | pandas, NumPy, scikit-learn, Matplotlib |
+
+<!-- Verify the library list against environment.yml and the source imports before publishing. -->
 
 ## Architecture
 
@@ -40,6 +46,9 @@ flowchart TD
     E --> I[Model evaluation]
     G --> I
     H --> I
+    J[External LIAR dataset] --> K[Out-of-distribution evaluation]
+    I --> L[In-distribution evaluation]
+    I --> K
 ```
 
 ## Project Structure
@@ -85,7 +94,16 @@ conda activate data_miners
 
 ### Data Preparation
 
-Place the dataset in the `Data/` directory. The dataset must be either the original `995,000_rows.csv` dataset or a subset of it.
+The project uses the following datasets:
+
+| Dataset | Purpose | Source |
+| --- | --- | --- |
+| Original dataset (`995,000_rows.csv`) | Model training and in-distribution evaluation | [Fake News Corpus](https://github.com/several27/FakeNewsCorpus) (possible source; verify before downloading) |
+| [LIAR](https://huggingface.co/datasets/ucsbai/liar) | External out-of-distribution evaluation only | [Wang (2017)](https://aclanthology.org/P17-2067/) |
+
+The LIAR dataset contains approximately 12,800 manually labeled short statements collected from PolitiFact. Unlike the news articles in the training dataset, these statements provide a distinct evaluation domain.
+
+Place the original dataset in the `Data/` directory. The dataset must be either the original `995,000_rows.csv` dataset or a subset of it. The possible source linked above does not establish that the exact CSV file is available there.
 
 The repository includes `Data/test_data.csv`, containing the first 1,000 rows of the original dataset, as a smaller alternative.
 
@@ -166,7 +184,10 @@ The project investigates different representations of news articles:
 
 ### Model Evaluation
 
-Model evaluation is integrated into the pipelines. Confusion matrices are used to visualize classification outcomes, and cross-validation is available for the feedforward neural network and SVM classifiers. The experiments also include evaluation against the LIAR dataset.
+Model evaluation is integrated into the pipelines. Confusion matrices are used to visualize classification outcomes, and cross-validation is available for the feedforward neural network and SVM classifiers. The evaluation distinguishes between two settings:
+
+- **In-distribution (ID) evaluation:** Evaluate the models on held-out data from the original dataset, representing the same data source as the training data.
+- **Out-of-distribution (OOD) evaluation:** Evaluate the trained models on the independent LIAR dataset, which is not used for training and contains short fact-checked statements rather than news articles. This assesses how well the learned classifiers generalize to a different data distribution.
 
 ## Testing
 
